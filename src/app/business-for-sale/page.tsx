@@ -34,7 +34,7 @@ const included = [
     icon: Truck,
     title: "2016 Ram ProMaster high-roof van",
     description:
-      "216,000 km and in great condition. The mobile workshop that takes the service to customers' doors.",
+      "216,000 km, in good working condition with some cosmetic wear. The mobile workshop that takes the service to customers' doors.",
   },
   {
     icon: Users,
