@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import {
   Cog, Truck, Users, Globe, Phone, GraduationCap, Star, Tag, CheckCircle,
@@ -65,6 +66,14 @@ const included = [
     description:
       "The Google Business profile with its five-star reviews, plus Instagram and the other Cove Blades social accounts.",
   },
+];
+
+const vanPhotos = [
+  { src: "/for-sale/van-front-left.jpg", alt: "Front and driver's side of the white Ram ProMaster van", caption: "Front, driver's side" },
+  { src: "/for-sale/van-front-right.jpg", alt: "Front and passenger side of the van", caption: "Front, passenger side" },
+  { src: "/for-sale/van-right-side.jpg", alt: "Passenger side of the van with its sliding door", caption: "Sliding door side" },
+  { src: "/for-sale/van-rear-left.jpg", alt: "Rear doors and driver's side of the van", caption: "Rear doors" },
+  { src: "/for-sale/van-dealer.jpg", alt: "Side view of a similar white Ram ProMaster at a dealership", caption: "Dealer photo of a similar van" },
 ];
 
 const systems = [
@@ -207,6 +216,35 @@ export default function BusinessForSalePage() {
                   </div>
                   <p className="text-sm leading-relaxed" style={{ color: "#9CA3AF" }}>{f.description}</p>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Van photos */}
+        <section className="py-16 px-6" style={{ borderTop: "1px solid #30363D" }}>
+          <div className="max-w-5xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-3" style={{ color: "#FFFFFF" }}>
+              The van
+            </h2>
+            <p className="mb-8 max-w-2xl" style={{ color: "#9CA3AF" }}>
+              2016 Ram ProMaster high-roof, 216,000 km, photographed in December 2026.
+            </p>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              {vanPhotos.map((photo, i) => (
+                <figure key={photo.src} className={i === 0 ? "col-span-2 lg:row-span-2" : ""}>
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={1600}
+                    height={1200}
+                    sizes={i === 0 ? "(max-width: 1024px) 100vw, 512px" : "(max-width: 1024px) 50vw, 256px"}
+                    className="w-full h-auto rounded-lg"
+                  />
+                  <figcaption className="mt-2 text-sm" style={{ color: "#9CA3AF" }}>
+                    {photo.caption}
+                  </figcaption>
+                </figure>
               ))}
             </div>
           </div>
