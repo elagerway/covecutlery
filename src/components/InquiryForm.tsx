@@ -53,6 +53,7 @@ export default function InquiryForm({
   const [state, setState] = useState<State>("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaFailed, setCaptchaFailed] = useState(false);
   const turnstileRef = useRef<TurnstileInstance>(null);
 
   const handleChange = (
@@ -202,10 +203,27 @@ export default function InquiryForm({
       <Turnstile
         ref={turnstileRef}
         siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
-        onSuccess={setCaptchaToken}
+        onSuccess={(token) => {
+          setCaptchaToken(token);
+          setCaptchaFailed(false);
+        }}
+        onError={() => {
+          setCaptchaToken(null);
+          setCaptchaFailed(true);
+        }}
         onExpire={() => setCaptchaToken(null)}
         options={{ theme: "dark", appearance: captchaAppearance }}
       />
+
+      {captchaFailed && (
+        <p role="alert" className="text-sm" style={{ color: "#D1D5DB" }}>
+          The spam check didn&rsquo;t load, so this form can&rsquo;t be sent. Please email{" "}
+          <a href="mailto:info@coveblades.com" className="underline" style={{ color: "#D4A017" }}>
+            info@coveblades.com
+          </a>{" "}
+          instead.
+        </p>
+      )}
 
       <button
         type="submit"

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import {
   Cog, Truck, Users, Globe, Phone, GraduationCap, Star, Tag, CheckCircle,
+  CalendarCheck, Receipt, Inbox, PhoneCall,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -10,14 +11,14 @@ import { safeJsonLd, breadcrumbSchema } from "@/lib/schema";
 export const metadata: Metadata = {
   title: "Business for Sale: Cove Blades Knife Sharpening | North Vancouver",
   description:
-    "Cove Blades is for sale. An established mobile knife-sharpening business on the North Shore: five sharpening machines, a 2016 Ram ProMaster high-roof van, 500+ customers, and the brand, website, and phone number.",
+    "Cove Blades is for sale. A North Shore mobile knife-sharpening business with 500+ customers and a phone that still rings. Includes five machines, a 2016 Ram ProMaster van, the brand, phone number and booking system.",
   alternates: { canonical: "/business-for-sale" },
 };
 
 const stats = [
   { value: "500+", label: "Customers on file" },
+  { value: "130+", label: "People who called about sharpening since May 2026" },
   { value: "15,000+", label: "Knives sharpened" },
-  { value: "5", label: "Sharpening machines" },
   { value: "Since 2020", label: "Serving the North Shore" },
 ];
 
@@ -26,7 +27,7 @@ const included = [
     icon: Cog,
     title: "Five sharpening machines",
     description:
-      "Custom-built and Bucktool machines with Airplaten accessories. The same setup that sharpens every job today.",
+      "Custom-built and Bucktool machines with Airplaten accessories. Everything needed to start sharpening again right away.",
   },
   {
     icon: Truck,
@@ -36,15 +37,15 @@ const included = [
   },
   {
     icon: Users,
-    title: "500+ happy customers",
+    title: "500+ customers",
     description:
-      "Homeowners, home cooks, and restaurants across the North Shore and Metro Vancouver, with contact details and service history.",
+      "Homeowners, home cooks, and restaurants across the North Shore and Metro Vancouver, nearly all with a phone number on file.",
   },
   {
     icon: Globe,
     title: "Brand, website & domain",
     description:
-      "The Cove Blades name and coveblades.com, including online booking, invoicing with card and e-Transfer payments, and the admin system that runs the business.",
+      "The Cove Blades name, coveblades.com, and the booking and admin system behind it.",
   },
   {
     icon: Phone,
@@ -66,11 +67,34 @@ const included = [
   },
 ];
 
+const systems = [
+  {
+    icon: CalendarCheck,
+    title: "Booking",
+    description: "Customers book online and get automatic confirmations and reminders by text.",
+  },
+  {
+    icon: Receipt,
+    title: "Invoicing",
+    description: "Send invoices, take cards or e-Transfer, and issue receipts and refunds.",
+  },
+  {
+    icon: Inbox,
+    title: "Customers and messages",
+    description: "Customer records, texts, emails and text campaigns, all in one admin area.",
+  },
+  {
+    icon: PhoneCall,
+    title: "Phone answering",
+    description: "An AI agent answers every call, handles common questions and logs a summary.",
+  },
+];
+
 const operations = [
   "Mobile service: the van goes to customers, with online booking and automated reminders",
   "24/7 secure drop box for customers who'd rather drop off and pick up",
   "Restaurant and commercial accounts, plus event and market pop-ups",
-  "Simple, published pricing with a 30-day guarantee",
+  "Published pricing with a 30-day sharpness guarantee",
   "Service area covering the North Shore, Vancouver, Burnaby, and the Lower Mainland",
 ];
 
@@ -115,16 +139,16 @@ export default function BusinessForSalePage() {
             >
               Cove Blades is <span style={{ color: "#D4A017" }}>for sale</span>
             </h1>
-            <p className="text-lg max-w-xl mx-auto leading-relaxed mb-8" style={{ color: "#6B7280" }}>
-              An established mobile knife-sharpening business on the North Shore, with the
-              equipment, van, customers, and brand to keep going from day one.
+            <p className="text-lg max-w-xl mx-auto leading-relaxed mb-8" style={{ color: "#9CA3AF" }}>
+              A mobile knife-sharpening business on the North Shore with 500+ customers, a
+              full set of equipment, and a phone that still rings.
             </p>
             <a
               href="#inquire"
               className="inline-flex items-center justify-center px-8 py-4 rounded-lg font-semibold text-base transition-all duration-200 hover:brightness-110 active:scale-95"
               style={{ backgroundColor: "#D4A017", color: "#0D1117" }}
             >
-              Request details
+              Ask about the business
             </a>
           </div>
         </section>
@@ -139,9 +163,23 @@ export default function BusinessForSalePage() {
                 style={{ backgroundColor: "#161B22", borderColor: "#30363D" }}
               >
                 <p className="text-2xl sm:text-3xl font-bold" style={{ color: "#D4A017" }}>{s.value}</p>
-                <p className="text-xs sm:text-sm mt-1" style={{ color: "#6B7280" }}>{s.label}</p>
+                <p className="text-xs sm:text-sm mt-1" style={{ color: "#9CA3AF" }}>{s.label}</p>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* Demand */}
+        <section className="py-16 px-6" style={{ borderTop: "1px solid #30363D" }}>
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-6" style={{ color: "#FFFFFF" }}>
+              Customers are still calling
+            </h2>
+            <p className="text-lg leading-relaxed" style={{ color: "#D1D5DB" }}>
+              We paused bookings in early November 2026 to sell the business. Since then,
+              more than 30 people have called to get something sharpened. A new owner can start
+              with that demand and a customer list built since 2020.
+            </p>
           </div>
         </section>
 
@@ -167,7 +205,31 @@ export default function BusinessForSalePage() {
                     </div>
                     <h3 className="font-bold" style={{ color: "#FFFFFF" }}>{f.title}</h3>
                   </div>
-                  <p className="text-sm leading-relaxed" style={{ color: "#6B7280" }}>{f.description}</p>
+                  <p className="text-sm leading-relaxed" style={{ color: "#9CA3AF" }}>{f.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Systems */}
+        <section className="py-16 px-6" style={{ borderTop: "1px solid #30363D" }}>
+          <div className="max-w-5xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-3" style={{ color: "#FFFFFF" }}>
+              The office work is already set up
+            </h2>
+            <p className="mb-10 max-w-2xl" style={{ color: "#9CA3AF" }}>
+              Custom software handles the bookings, billing and phone, so one person can run
+              the business from the van.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
+              {systems.map((f) => (
+                <div key={f.title} className="flex gap-4">
+                  <f.icon size={22} className="mt-0.5 shrink-0" style={{ color: "#D4A017" }} />
+                  <div>
+                    <h3 className="font-bold mb-1" style={{ color: "#FFFFFF" }}>{f.title}</h3>
+                    <p className="text-sm leading-relaxed" style={{ color: "#9CA3AF" }}>{f.description}</p>
+                  </div>
                 </div>
               ))}
             </div>
@@ -197,9 +259,17 @@ export default function BusinessForSalePage() {
             <h2 className="text-2xl sm:text-3xl font-bold mb-3 text-center" style={{ color: "#FFFFFF" }}>
               Interested? <span style={{ color: "#D4A017" }}>Let&rsquo;s talk.</span>
             </h2>
-            <p className="text-center mb-8" style={{ color: "#6B7280" }}>
-              The asking price and financials are available to serious buyers. Send a note and
-              we&rsquo;ll get back to you.
+            <p className="text-center mb-8" style={{ color: "#9CA3AF" }}>
+              Ask for the price, the financials or a time to see the van and machines. You can
+              also email{" "}
+              <a
+                href="mailto:info@coveblades.com?subject=Cove%20Blades%20business%20for%20sale"
+                className="underline"
+                style={{ color: "#D4A017" }}
+              >
+                info@coveblades.com
+              </a>
+              .
             </p>
             <div
               className="rounded-xl border p-6 sm:p-8"
@@ -207,9 +277,9 @@ export default function BusinessForSalePage() {
             >
               <InquiryForm
                 serviceType="business-sale"
-                buttonLabel="Request details"
+                buttonLabel="Ask about the business"
                 successMessage="Thanks, we'll be in touch soon."
-                messagePlaceholder="Tell us a bit about yourself and what you have in mind for the business..."
+                messagePlaceholder="What would you like to know?"
                 captchaAppearance="always"
               />
             </div>
