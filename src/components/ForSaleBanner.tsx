@@ -53,7 +53,7 @@ export default function ForSaleBanner({ onDismiss }: { onDismiss: () => void }) 
       <Link href={FOR_SALE_PATH} className="inline-flex items-center gap-1.5 hover:underline truncate">
         <span className="font-bold uppercase tracking-wide">For sale:</span>
         <span className="truncate">
-          <span className="hidden sm:inline">Cove Blades is for sale — equipment, van & 500+ customers.</span>
+          <span className="hidden sm:inline">Cove Blades is for sale — equipment, brand & 500+ customers.</span>
           <span className="sm:hidden">Cove Blades is for sale.</span>
         </span>
         <span className="inline-flex items-center gap-0.5 font-semibold whitespace-nowrap">

@@ -1,7 +1,6 @@
-import Image from "next/image";
 import type { Metadata } from "next";
 import {
-  Cog, Truck, Users, Globe, Phone, GraduationCap, Star, Tag, CheckCircle,
+  Cog, Users, Globe, Phone, GraduationCap, Star, Tag, CheckCircle,
   CalendarCheck, Receipt, Inbox, PhoneCall,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -12,7 +11,7 @@ import { safeJsonLd, breadcrumbSchema } from "@/lib/schema";
 export const metadata: Metadata = {
   title: "Business for Sale: Cove Blades Knife Sharpening | North Vancouver",
   description:
-    "Cove Blades is for sale. A North Shore mobile knife-sharpening business with 500+ customers and a phone that still rings. Includes five machines, a 2016 Ram ProMaster van, the brand, phone number and booking system.",
+    "Cove Blades is for sale. A North Shore mobile knife-sharpening business with 500+ customers and a phone that still rings. Includes five machines, the brand, phone number and booking system.",
   alternates: { canonical: "/business-for-sale" },
 };
 
@@ -29,12 +28,6 @@ const included = [
     title: "Five sharpening machines",
     description:
       "Custom-built and Bucktool machines with Airplaten accessories. Everything needed to start sharpening again right away.",
-  },
-  {
-    icon: Truck,
-    title: "2016 Ram ProMaster high-roof van",
-    description:
-      "About 203,500 km, in good working condition with some cosmetic wear. The mobile workshop that takes the service to customers' doors.",
   },
   {
     icon: Users,
@@ -68,14 +61,6 @@ const included = [
   },
 ];
 
-const vanPhotos = [
-  { src: "/for-sale/van-front-left.jpg", alt: "Front and driver's side of the white Ram ProMaster van", caption: "Front, driver's side" },
-  { src: "/for-sale/van-front-right.jpg", alt: "Front and passenger side of the van", caption: "Front, passenger side" },
-  { src: "/for-sale/van-right-side.jpg", alt: "Passenger side of the van with its sliding door", caption: "Sliding door side" },
-  { src: "/for-sale/van-rear-left.jpg", alt: "Rear doors and driver's side of the van", caption: "Rear doors" },
-  { src: "/for-sale/van-dealer.jpg", alt: "Side view of a similar white Ram ProMaster at a dealership", caption: "Dealer photo of a similar van" },
-];
-
 const systems = [
   {
     icon: CalendarCheck,
@@ -100,7 +85,7 @@ const systems = [
 ];
 
 const operations = [
-  "Mobile service: the van goes to customers, with online booking and automated reminders",
+  "Mobile service at customers' homes, with online booking and automated reminders",
   "24/7 secure drop box for customers who'd rather drop off and pick up",
   "Restaurant and commercial accounts, plus event and market pop-ups",
   "Published pricing with a 30-day sharpness guarantee",
@@ -149,8 +134,8 @@ export default function BusinessForSalePage() {
               Cove Blades is <span style={{ color: "#D4A017" }}>for sale</span>
             </h1>
             <p className="text-lg max-w-xl mx-auto leading-relaxed mb-8" style={{ color: "#9CA3AF" }}>
-              A mobile knife-sharpening business on the North Shore with 500+ customers, a
-              full set of equipment, and a phone that still rings.
+              A mobile knife-sharpening business on the North Shore with 500+ customers, five
+              sharpening machines, and a phone that still rings.
             </p>
             <a
               href="#inquire"
@@ -218,35 +203,9 @@ export default function BusinessForSalePage() {
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* Van photos */}
-        <section className="py-16 px-6" style={{ borderTop: "1px solid #30363D" }}>
-          <div className="max-w-5xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-3" style={{ color: "#FFFFFF" }}>
-              The van
-            </h2>
-            <p className="mb-8 max-w-2xl" style={{ color: "#9CA3AF" }}>
-              2016 Ram ProMaster high-roof, about 203,500 km, photographed in December 2026.
+            <p className="mt-8 text-center text-sm" style={{ color: "#9CA3AF" }}>
+              A vehicle is not included. The van is being sold separately.
             </p>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              {vanPhotos.map((photo, i) => (
-                <figure key={photo.src} className={i === 0 ? "col-span-2 lg:row-span-2" : ""}>
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    width={1600}
-                    height={1200}
-                    sizes={i === 0 ? "(max-width: 1024px) 100vw, 512px" : "(max-width: 1024px) 50vw, 256px"}
-                    className="w-full h-auto rounded-lg"
-                  />
-                  <figcaption className="mt-2 text-sm" style={{ color: "#9CA3AF" }}>
-                    {photo.caption}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -258,7 +217,7 @@ export default function BusinessForSalePage() {
             </h2>
             <p className="mb-10 max-w-2xl" style={{ color: "#9CA3AF" }}>
               Custom software handles the bookings, billing and phone, so one person can run
-              the business from the van.
+              the business.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
               {systems.map((f) => (
@@ -298,7 +257,7 @@ export default function BusinessForSalePage() {
               Interested? <span style={{ color: "#D4A017" }}>Let&rsquo;s talk.</span>
             </h2>
             <p className="text-center mb-8" style={{ color: "#9CA3AF" }}>
-              Ask for the price, the financials or a time to see the van and machines. You can
+              Ask for the price, the financials or a time to see the machines. You can
               also email{" "}
               <a
                 href="mailto:info@coveblades.com?subject=Cove%20Blades%20business%20for%20sale"
