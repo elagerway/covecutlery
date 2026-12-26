@@ -34,7 +34,7 @@ const included = [
     icon: Truck,
     title: "2016 Ram ProMaster high-roof van",
     description:
-      "216,000 km, in good working condition with some cosmetic wear. The mobile workshop that takes the service to customers' doors.",
+      "About 203,500 km, in good working condition with some cosmetic wear. The mobile workshop that takes the service to customers' doors.",
   },
   {
     icon: Users,
@@ -228,7 +228,7 @@ export default function BusinessForSalePage() {
               The van
             </h2>
             <p className="mb-8 max-w-2xl" style={{ color: "#9CA3AF" }}>
-              2016 Ram ProMaster high-roof, 216,000 km, photographed in December 2026.
+              2016 Ram ProMaster high-roof, about 203,500 km, photographed in December 2026.
             </p>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {vanPhotos.map((photo, i) => (
